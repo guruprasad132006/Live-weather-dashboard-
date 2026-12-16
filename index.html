@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Live Weather Dashboard</h1>
+      <p class="subtitle">Real-time temperature, conditions &amp; 5-day forecast powered by Open-Meteo</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 2: Search Form -->
+    <section class="search-section" aria-label="City Search">
+      <form id="search-form" class="search-form" novalidate>
+        <label for="city-input" class="visually-hidden">City Name</label>
+        <input
+          type="text"
+          id="city-input"
+          name="city"
+          placeholder="Enter city name (e.g., Pune, Chennai, Karur)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+      <!-- Step 2 & 7: Status Area -->
+      <div id="status-area" class="status-area" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Step 2: Empty Current-Weather Card (filled by JS) -->
+    <section id="current-weather" class="current-weather-card hidden" aria-label="Current Weather"></section>
+
+    <!-- Step 2: Empty Five-Column Forecast Area (filled by JS) -->
+    <section class="forecast-section" aria-label="5-Day Forecast">
+      <h2 id="forecast-heading" class="forecast-heading hidden">5-Day Forecast</h2>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo API</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
